@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>提出チェック管理ツール</title>
+    <link rel="stylesheet" href="./src/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CSV submission checker</p>
+        <h1>提出チェック管理ツール</h1>
+      </div>
+      <div class="actions">
+        <button id="sample-button" type="button">サンプル読込</button>
+        <button id="reset-button" type="button">リセット</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="workspace">
+        <div class="panel inputs">
+          <div class="upload-block">
+            <label for="roster-file">名簿CSV</label>
+            <input id="roster-file" type="file" accept=".csv,text/csv">
+            <p id="roster-meta" class="meta">未読み込み</p>
+            <div class="field-grid">
+              <label>照合キー
+                <select id="roster-id-field" disabled></select>
+              </label>
+              <label>氏名
+                <select id="roster-name-field" disabled></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="upload-block">
+            <label for="submission-file">提出CSV</label>
+            <input id="submission-file" type="file" accept=".csv,text/csv">
+            <p id="submission-meta" class="meta">未読み込み</p>
+            <div class="field-grid">
+              <label>照合キー
+                <select id="submission-id-field" disabled></select>
+              </label>
+              <label>氏名
+                <select id="submission-name-field" disabled></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="analyze-button" class="primary" type="button" disabled>照合する</button>
+            <button id="export-missing-button" type="button" disabled>未提出CSV</button>
+          </div>
+          <p id="status" class="status" role="status"></p>
+        </div>
+
+        <section class="results">
+          <div id="summary" class="summary"></div>
+
+          <div class="tables">
+            <article class="panel">
+              <h2>未提出</h2>
+              <table>
+                <thead><tr><th>番号</th><th>氏名</th></tr></thead>
+                <tbody id="missing-body"></tbody>
+              </table>
+            </article>
+
+            <article class="panel">
+              <h2>提出済み</h2>
+              <table>
+                <thead><tr><th>番号</th><th>氏名</th><th>提出</th></tr></thead>
+                <tbody id="submitted-body"></tbody>
+              </table>
+            </article>
+
+            <article class="panel">
+              <h2>名簿外</h2>
+              <table>
+                <thead><tr><th>キー</th><th>氏名</th><th>場所</th></tr></thead>
+                <tbody id="outside-body"></tbody>
+              </table>
+            </article>
+
+            <article class="panel">
+              <h2>重複提出</h2>
+              <table>
+                <thead><tr><th>番号</th><th>氏名</th><th>件数</th></tr></thead>
+                <tbody id="duplicate-body"></tbody>
+              </table>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
+

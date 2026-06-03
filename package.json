@@ -1,0 +1,19 @@
+{
+  "name": "teacher-submission-checker",
+  "version": "0.1.0",
+  "description": "高校教員向けのCSV提出チェック管理ツール",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "education",
+    "teacher",
+    "csv",
+    "submission-checker",
+    "japanese"
+  ],
+  "license": "MIT"
+}
+
